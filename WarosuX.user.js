@@ -115,47 +115,30 @@ GM_addStyle(`
 
     /* Level colors and indentation with variables */
     .warosu-post.level-0 {
-        margin-left: 0px !important;
         border-left-color: #0066cc !important;
     }
     .warosu-post.level-1 {
-        margin-left: calc(var(--warosu-indent-base) * 1) !important;
-        --warosu-level-indent: calc(var(--warosu-indent-base) * 1) !important;
         border-left-color: #2d8a2f !important;
     }
     .warosu-post.level-2 {
-        margin-left: calc(var(--warosu-indent-base) * 2) !important;
-        --warosu-level-indent: calc(var(--warosu-indent-base) * 2) !important;
         border-left-color: #d4691a !important;
     }
     .warosu-post.level-3 {
-        margin-left: calc(var(--warosu-indent-base) * 3) !important;
-        --warosu-level-indent: calc(var(--warosu-indent-base) * 3) !important;
         border-left-color: #b02db0 !important;
     }
     .warosu-post.level-4 {
-        margin-left: calc(var(--warosu-indent-base) * 4) !important;
-        --warosu-level-indent: calc(var(--warosu-indent-base) * 4) !important;
         border-left-color: #c41e3a !important;
     }
     .warosu-post.level-5 {
-        margin-left: calc(var(--warosu-indent-base) * 5) !important;
-        --warosu-level-indent: calc(var(--warosu-indent-base) * 5) !important;
         border-left-color: #8b4513 !important;
     }
     .warosu-post.level-6 {
-        margin-left: calc(var(--warosu-indent-base) * 6) !important;
-        --warosu-level-indent: calc(var(--warosu-indent-base) * 6) !important;
         border-left-color: #4b0082 !important;
     }
     .warosu-post.level-7 {
-        margin-left: calc(var(--warosu-indent-base) * 7) !important;
-        --warosu-level-indent: calc(var(--warosu-indent-base) * 7) !important;
         border-left-color: #ff1493 !important;
     }
     .warosu-post.level-8 {
-        margin-left: calc(var(--warosu-indent-base) * 8) !important;
-        --warosu-level-indent: calc(var(--warosu-indent-base) * 8) !important;
         border-left-color: #00ced1 !important;
     }
 
@@ -307,23 +290,8 @@ margin: 0 !important;
 
     /* Mobile responsive with variables */
     @media (max-width: 768px) {
-        .warosu-post.level-1 { margin-left: calc(var(--warosu-indent-mobile) * 1) !important; }
-        .warosu-post.level-2 { margin-left: calc(var(--warosu-indent-mobile) * 2) !important; }
-        .warosu-post.level-3 { margin-left: calc(var(--warosu-indent-mobile) * 3) !important; }
-        .warosu-post.level-4 { margin-left: calc(var(--warosu-indent-mobile) * 4) !important; }
-        .warosu-post.level-5 { margin-left: calc(var(--warosu-indent-mobile) * 5) !important; }
-        .warosu-post.level-6 { margin-left: calc(var(--warosu-indent-mobile) * 6) !important; }
-        .warosu-post.level-7 { margin-left: calc(var(--warosu-indent-mobile) * 7) !important; }
-        .warosu-post.level-8 { margin-left: calc(var(--warosu-indent-mobile) * 8) !important; }
-
-        .warosu-post img {
-            max-width: 100px !important;
-        }
-
-        :root {
-            --warosu-font-scale: 0.9; /* Smaller fonts on mobile */
-            --warosu-post-padding: 10px; /* Less padding on mobile */
-        }
+        .warosu-post.level-1 {
+        
     }
 
     /* Table layout fixes */
@@ -342,18 +310,7 @@ margin: 0 !important;
         display: none !important;
     }
 
-    /* Item 3: cap the effective indent so deep chains stay readable instead of
-       sliding out of the window. Applied above level 8. */
-    .warosu-post.level-9, .warosu-post.level-10, .warosu-post.level-11,
-    .warosu-post.level-12, .warosu-post.level-13, .warosu-post.level-14,
-    .warosu-post.level-15, .warosu-post.level-16, .warosu-post.level-17,
-    .warosu-post.level-18, .warosu-post.level-19, .warosu-post.level-20,
-    .warosu-post.level-21, .warosu-post.level-22, .warosu-post.level-23,
-    .warosu-post.level-24 {
-        margin-left: calc(var(--warosu-indent-base) * 8) !important;
-        --warosu-level-indent: calc(var(--warosu-indent-base) * 8) !important;
-        border-left-color: #555 !important;
-    }
+        
     /* Post body must never overflow its own box. */
     .warosu-post blockquote, .warosu-post .text {
         max-width: 100% !important;
