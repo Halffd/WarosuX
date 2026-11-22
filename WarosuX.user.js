@@ -81,6 +81,9 @@ GM_addStyle(`
         font-size: calc(14px * var(--warosu-font-scale));
         color: var(--warosu-font-color);
         font-weight: var(--warosu-font-weight);
+        /* Depth is expressed by nesting, not by margin, so the container
+           itself must not establish a width the nested boxes outgrow. */
+        overflow-x: hidden;
     }
 
     .warosu-post {
@@ -89,13 +92,25 @@ GM_addStyle(`
         border-left: var(--warosu-post-border-width) solid #ddd !important;
         background: var(--warosu-bg-post) !important;
         display: block !important;
-        width: auto !important; max-width: calc(100% - var(--warosu-level-indent, 0px)) !important;
+        /* Depth is expressed by the nesting itself; the post box must fill its
+           parent so the parent's own shrink is what limits width. */
+        width: 100% !important;
+        max-width: 100% !important;
         box-sizing: border-box !important;
         border-radius: var(--warosu-post-border-radius) !important;
         font-size: calc(13px * var(--warosu-font-scale)) !important;
         color: var(--warosu-font-color) !important;
         font-weight: var(--warosu-font-weight) !important;
         line-height: 1.0 !important;
+    }
+
+    /* The nesting wrapper is what indents: it shrinks the available width so
+       the post inside it can never exceed the container. */
+    .warosu-children {
+        margin-left: var(--warosu-indent-base) !important;
+        margin-right: 0 !important;
+        max-width: calc(100% - var(--warosu-indent-base)) !important;
+        box-sizing: border-box !important;
     }
 
     /* Level colors and indentation with variables */
@@ -695,7 +710,11 @@ margin: 0 !important;
       const $content = $("form#postform .content");
       if (!$content.length) return;
       if (!originalContent) originalContent = $content.html();
-      $content.empty().append(threadContainer());
+      // Build the threaded DOM BEFORE emptying: the container is derived from
+      // the posts still in .content, so clearing first leaves nothing to
+      // extract and the view renders empty.
+      const $threaded = threadContainer();
+      $content.empty().append($threaded);
       isThreaded = true;
       $("#warosu-thread-btn").text("Original Order");
       bindPostEvents();
@@ -1061,8 +1080,11 @@ margin: 0 !important;
     // ---- FLAGS -------------------------------------------------
     // warosu marks the country with .poster_country (flag class) or a plain
     // name span; render it as a small inline label next to the name.
-    function renderFlags($root) {
+    function renderFlags(root) {
       if (!settings.countryFlags) return;
+      // Accept either a jQuery object or a raw DOM node: renderAllPosts passes
+      // both (per-post elements and `document`).
+      const $root = root instanceof jQuery ? root : $(root);
       $root.find(".poster_country, .country-name").each(function (i, el) {
         const $el = $(el);
         if ($el.data("wx-flag")) return;
